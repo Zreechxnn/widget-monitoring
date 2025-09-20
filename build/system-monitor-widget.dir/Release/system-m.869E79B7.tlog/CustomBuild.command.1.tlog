@@ -1,0 +1,20 @@
+^D:\CPP\MONITORING\RESOURCES.QRC
+setlocal
+D:\vcpkg\installed\x64-windows\tools\qt5\bin\rcc.exe --name resources --output D:/cpp/monitoring/build/qrc_resources.cpp D:/cpp/monitoring/resources.qrc
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^D:\CPP\MONITORING\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Preview\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/cpp/monitoring -BD:/cpp/monitoring/build --check-stamp-file D:/cpp/monitoring/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

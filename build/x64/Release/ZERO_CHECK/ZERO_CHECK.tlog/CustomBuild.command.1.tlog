@@ -1,0 +1,10 @@
+^D:\CPP\MONITORING\BUILD\CMAKEFILES\5E5788247B4AB8343A24836F8DA3E32E\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Preview\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/cpp/monitoring -BD:/cpp/monitoring/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/cpp/monitoring/build/system-monitor-widget.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

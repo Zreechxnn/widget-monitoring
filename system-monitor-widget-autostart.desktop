@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=System Monitor Widget
+Exec=system-monitor-widget
+Comment=System monitoring widget with glass theme
+Categories=Utility;
+X-GNOME-Autostart-enabled=true

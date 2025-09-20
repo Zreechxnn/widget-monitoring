@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/styles.qss</file>
+        <!-- <file>resources/25.png</file>
+        <file>resources/50.png</file>
+        <file>resources/75.png</file>
+        <file>resources/100.png</file>
+        <file>resources/charging.png</file> -->
+    </qresource>
+</RCC>

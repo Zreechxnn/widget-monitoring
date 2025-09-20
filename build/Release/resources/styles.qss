@@ -1,0 +1,670 @@
+/* resources/styles.qss - Enhanced Glass Theme with Improved Text Contrast */
+/* Main application background (behind the glass widget) */
+QMainWindow, QDialog {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #1a1a2e, stop: 0.5 #16213e, stop: 1 #0f3460
+    );
+}
+
+/* Glass effect widget */
+QWidget#mainWidget {
+    background-color: rgba(45, 45, 45, 180);
+    border: 1px solid rgba(255, 255, 255, 120);
+    border-radius: 15px;
+    color: #fff;
+    /* Enhanced glass effect with gradient */
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 rgba(70, 70, 70, 200),
+        stop: 0.8 rgba(40, 40, 40, 180),
+        stop: 1 rgba(30, 30, 30, 200)
+    );
+    /* Blur effect (may not work in all Qt versions) */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hover effect untuk main widget */
+QWidget#mainWidget:hover {
+    border: 1px solid rgba(255, 215, 0, 150);
+    background-color: rgba(60, 60, 60, 200);
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 rgba(80, 80, 80, 200),
+        stop: 1 rgba(50, 50, 50, 200)
+    );
+}
+
+/* Time display */
+QLabel#timeLabel {
+    color: #ffd700; /* Gold */
+    font-weight: bold;
+    font-size: 16px;
+    background: transparent;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 215, 0, 80);
+    border-radius: 10px;
+    background-color: rgba(60, 60, 60, 120);
+    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Section titles */
+QLabel#titleLabel {
+    color: #ffa500; /* Brighter orange */
+    font-weight: bold;
+    font-size: 14px;
+    background: transparent;
+    padding: 2px;
+    text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Icon labels */
+QLabel#iconLabel {
+    color: #ffd700; /* Gold */
+    font-size: 16px;
+    background: transparent;
+    padding: 5px;
+    text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Hint label */
+QLabel#hintLabel {
+    color: #aaaaaa;
+    font-size: 10px;
+    background: transparent;
+    font-style: italic;
+}
+
+/* Progress bars general style */
+QProgressBar {
+    border: 1px solid rgba(255, 255, 255, 80);
+    border-radius: 6px;
+    text-align: center;
+    background-color: rgba(30, 30, 30, 160);
+    color: #fff; /* Default text color for low values */
+    height: 14px;
+    font-size: 9px;
+    text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
+}
+
+/* Change text color to black for high values to improve readability */
+QProgressBar[value="76"]::chunk,
+QProgressBar[value="77"]::chunk,
+QProgressBar[value="78"]::chunk,
+QProgressBar[value="79"]::chunk,
+QProgressBar[value="80"]::chunk,
+QProgressBar[value="81"]::chunk,
+QProgressBar[value="82"]::chunk,
+QProgressBar[value="83"]::chunk,
+QProgressBar[value="84"]::chunk,
+QProgressBar[value="85"]::chunk,
+QProgressBar[value="86"]::chunk,
+QProgressBar[value="87"]::chunk,
+QProgressBar[value="88"]::chunk,
+QProgressBar[value="89"]::chunk,
+QProgressBar[value="90"]::chunk,
+QProgressBar[value="91"]::chunk,
+QProgressBar[value="92"]::chunk,
+QProgressBar[value="93"]::chunk,
+QProgressBar[value="94"]::chunk,
+QProgressBar[value="95"]::chunk,
+QProgressBar[value="96"]::chunk,
+QProgressBar[value="97"]::chunk,
+QProgressBar[value="98"]::chunk,
+QProgressBar[value="99"]::chunk,
+QProgressBar[value="100"]::chunk {
+    color: #000000; /* Black text for high values */
+    text-shadow: 0px 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+QProgressBar::chunk {
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 100);
+}
+
+/* CPU Progress bar - Warna dinamis berdasarkan penggunaan (TERBALIK) */
+QProgressBar#cpuProgress {
+    background-color: rgba(40, 40, 40, 120);
+}
+
+QProgressBar#cpuProgress::chunk {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 rgba(0, 255, 0, 220), 
+        stop: 0.5 rgba(255, 255, 0, 220), 
+        stop: 0.8 rgba(255, 165, 0, 220),
+        stop: 1 rgba(255, 0, 0, 220)
+    );
+}
+
+/* CPU Usage Level Styles (TERBALIK) */
+/* Level rendah (0-30%) - Hijau */
+QProgressBar#cpuProgress[value="0"]::chunk,
+QProgressBar#cpuProgress[value="1"]::chunk,
+QProgressBar#cpuProgress[value="2"]::chunk,
+QProgressBar#cpuProgress[value="3"]::chunk,
+QProgressBar#cpuProgress[value="4"]::chunk,
+QProgressBar#cpuProgress[value="5"]::chunk,
+QProgressBar#cpuProgress[value="6"]::chunk,
+QProgressBar#cpuProgress[value="7"]::chunk,
+QProgressBar#cpuProgress[value="8"]::chunk,
+QProgressBar#cpuProgress[value="9"]::chunk,
+QProgressBar#cpuProgress[value="10"]::chunk,
+QProgressBar#cpuProgress[value="11"]::chunk,
+QProgressBar#cpuProgress[value="12"]::chunk,
+QProgressBar#cpuProgress[value="13"]::chunk,
+QProgressBar#cpuProgress[value="14"]::chunk,
+QProgressBar#cpuProgress[value="15"]::chunk,
+QProgressBar#cpuProgress[value="16"]::chunk,
+QProgressBar#cpuProgress[value="17"]::chunk,
+QProgressBar#cpuProgress[value="18"]::chunk,
+QProgressBar#cpuProgress[value="19"]::chunk,
+QProgressBar#cpuProgress[value="20"]::chunk,
+QProgressBar#cpuProgress[value="21"]::chunk,
+QProgressBar#cpuProgress[value="22"]::chunk,
+QProgressBar#cpuProgress[value="23"]::chunk,
+QProgressBar#cpuProgress[value="24"]::chunk,
+QProgressBar#cpuProgress[value="25"]::chunk,
+QProgressBar#cpuProgress[value="26"]::chunk,
+QProgressBar#cpuProgress[value="27"]::chunk,
+QProgressBar#cpuProgress[value="28"]::chunk,
+QProgressBar#cpuProgress[value="29"]::chunk,
+QProgressBar#cpuProgress[value="30"]::chunk {
+    box-shadow: 0px 0px 4px rgba(0, 255, 0, 150); /* Hijau untuk penggunaan rendah */
+}
+
+/* Level menengah (31-60%) - Kuning */
+QProgressBar#cpuProgress[value="31"]::chunk,
+QProgressBar#cpuProgress[value="32"]::chunk,
+QProgressBar#cpuProgress[value="33"]::chunk,
+QProgressBar#cpuProgress[value="34"]::chunk,
+QProgressBar#cpuProgress[value="35"]::chunk,
+QProgressBar#cpuProgress[value="36"]::chunk,
+QProgressBar#cpuProgress[value="37"]::chunk,
+QProgressBar#cpuProgress[value="38"]::chunk,
+QProgressBar#cpuProgress[value="39"]::chunk,
+QProgressBar#cpuProgress[value="40"]::chunk,
+QProgressBar#cpuProgress[value="41"]::chunk,
+QProgressBar#cpuProgress[value="42"]::chunk,
+QProgressBar#cpuProgress[value="43"]::chunk,
+QProgressBar#cpuProgress[value="44"]::chunk,
+QProgressBar#cpuProgress[value="45"]::chunk,
+QProgressBar#cpuProgress[value="46"]::chunk,
+QProgressBar#cpuProgress[value="47"]::chunk,
+QProgressBar#cpuProgress[value="48"]::chunk,
+QProgressBar#cpuProgress[value="49"]::chunk,
+QProgressBar#cpuProgress[value="50"]::chunk,
+QProgressBar#cpuProgress[value="51"]::chunk,
+QProgressBar#cpuProgress[value="52"]::chunk,
+QProgressBar#cpuProgress[value="53"]::chunk,
+QProgressBar#cpuProgress[value="54"]::chunk,
+QProgressBar#cpuProgress[value="55"]::chunk,
+QProgressBar#cpuProgress[value="56"]::chunk,
+QProgressBar#cpuProgress[value="57"]::chunk,
+QProgressBar#cpuProgress[value="58"]::chunk,
+QProgressBar#cpuProgress[value="59"]::chunk,
+QProgressBar#cpuProgress[value="60"]::chunk {
+    box-shadow: 0px 0px 4px rgba(255, 255, 0, 150); /* Kuning untuk penggunaan sedang */
+}
+
+/* Level tinggi (61-100%) - Merah */
+QProgressBar#cpuProgress[value="61"]::chunk,
+QProgressBar#cpuProgress[value="62"]::chunk,
+QProgressBar#cpuProgress[value="63"]::chunk,
+QProgressBar#cpuProgress[value="64"]::chunk,
+QProgressBar#cpuProgress[value="65"]::chunk,
+QProgressBar#cpuProgress[value="66"]::chunk,
+QProgressBar#cpuProgress[value="67"]::chunk,
+QProgressBar#cpuProgress[value="68"]::chunk,
+QProgressBar#cpuProgress[value="69"]::chunk,
+QProgressBar#cpuProgress[value="70"]::chunk,
+QProgressBar#cpuProgress[value="71"]::chunk,
+QProgressBar#cpuProgress[value="72"]::chunk,
+QProgressBar#cpuProgress[value="73"]::chunk,
+QProgressBar#cpuProgress[value="74"]::chunk,
+QProgressBar#cpuProgress[value="75"]::chunk,
+QProgressBar#cpuProgress[value="76"]::chunk,
+QProgressBar#cpuProgress[value="77"]::chunk,
+QProgressBar#cpuProgress[value="78"]::chunk,
+QProgressBar#cpuProgress[value="79"]::chunk,
+QProgressBar#cpuProgress[value="80"]::chunk,
+QProgressBar#cpuProgress[value="81"]::chunk,
+QProgressBar#cpuProgress[value="82"]::chunk,
+QProgressBar#cpuProgress[value="83"]::chunk,
+QProgressBar#cpuProgress[value="84"]::chunk,
+QProgressBar#cpuProgress[value="85"]::chunk,
+QProgressBar#cpuProgress[value="86"]::chunk,
+QProgressBar#cpuProgress[value="87"]::chunk,
+QProgressBar#cpuProgress[value="88"]::chunk,
+QProgressBar#cpuProgress[value="89"]::chunk,
+QProgressBar#cpuProgress[value="90"]::chunk,
+QProgressBar#cpuProgress[value="91"]::chunk,
+QProgressBar#cpuProgress[value="92"]::chunk,
+QProgressBar#cpuProgress[value="93"]::chunk,
+QProgressBar#cpuProgress[value="94"]::chunk,
+QProgressBar#cpuProgress[value="95"]::chunk,
+QProgressBar#cpuProgress[value="96"]::chunk,
+QProgressBar#cpuProgress[value="97"]::chunk,
+QProgressBar#cpuProgress[value="98"]::chunk,
+QProgressBar#cpuProgress[value="99"]::chunk,
+QProgressBar#cpuProgress[value="100"]::chunk {
+    box-shadow: 0px 0px 4px rgba(255, 0, 0, 150); /* Merah untuk penggunaan tinggi */
+}
+
+/* Memory Progress bar - Warna dinamis berdasarkan penggunaan (TERBALIK) */
+QProgressBar#memoryProgress {
+    background-color: rgba(40, 40, 40, 120);
+}
+
+QProgressBar#memoryProgress::chunk {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 rgba(0, 255, 0, 220), 
+        stop: 0.5 rgba(255, 255, 0, 220), 
+        stop: 0.8 rgba(255, 165, 0, 220),
+        stop: 1 rgba(255, 0, 0, 220)
+    );
+}
+
+/* Memory Usage Level Styles (TERBALIK) */
+/* Level rendah (0-30%) - Hijau */
+QProgressBar#memoryProgress[value="0"]::chunk,
+QProgressBar#memoryProgress[value="1"]::chunk,
+QProgressBar#memoryProgress[value="2"]::chunk,
+QProgressBar#memoryProgress[value="3"]::chunk,
+QProgressBar#memoryProgress[value="4"]::chunk,
+QProgressBar#memoryProgress[value="5"]::chunk,
+QProgressBar#memoryProgress[value="6"]::chunk,
+QProgressBar#memoryProgress[value="7"]::chunk,
+QProgressBar#memoryProgress[value="8"]::chunk,
+QProgressBar#memoryProgress[value="9"]::chunk,
+QProgressBar#memoryProgress[value="10"]::chunk,
+QProgressBar#memoryProgress[value="11"]::chunk,
+QProgressBar#memoryProgress[value="12"]::chunk,
+QProgressBar#memoryProgress[value="13"]::chunk,
+QProgressBar#memoryProgress[value="14"]::chunk,
+QProgressBar#memoryProgress[value="15"]::chunk,
+QProgressBar#memoryProgress[value="16"]::chunk,
+QProgressBar#memoryProgress[value="17"]::chunk,
+QProgressBar#memoryProgress[value="18"]::chunk,
+QProgressBar#memoryProgress[value="19"]::chunk,
+QProgressBar#memoryProgress[value="20"]::chunk,
+QProgressBar#memoryProgress[value="21"]::chunk,
+QProgressBar#memoryProgress[value="22"]::chunk,
+QProgressBar#memoryProgress[value="23"]::chunk,
+QProgressBar#memoryProgress[value="24"]::chunk,
+QProgressBar#memoryProgress[value="25"]::chunk,
+QProgressBar#memoryProgress[value="26"]::chunk,
+QProgressBar#memoryProgress[value="27"]::chunk,
+QProgressBar#memoryProgress[value="28"]::chunk,
+QProgressBar#memoryProgress[value="29"]::chunk,
+QProgressBar#memoryProgress[value="30"]::chunk {
+    box-shadow: 0px 0px 4px rgba(0, 255, 0, 150); /* Hijau untuk penggunaan rendah */
+}
+
+/* Level menengah (31-60%) - Kuning */
+QProgressBar#memoryProgress[value="31"]::chunk,
+QProgressBar#memoryProgress[value="32"]::chunk,
+QProgressBar#memoryProgress[value="33"]::chunk,
+QProgressBar#memoryProgress[value="34"]::chunk,
+QProgressBar#memoryProgress[value="35"]::chunk,
+QProgressBar#memoryProgress[value="36"]::chunk,
+QProgressBar#memoryProgress[value="37"]::chunk,
+QProgressBar#memoryProgress[value="38"]::chunk,
+QProgressBar#memoryProgress[value="39"]::chunk,
+QProgressBar#memoryProgress[value="40"]::chunk,
+QProgressBar#memoryProgress[value="41"]::chunk,
+QProgressBar#memoryProgress[value="42"]::chunk,
+QProgressBar#memoryProgress[value="43"]::chunk,
+QProgressBar#memoryProgress[value="44"]::chunk,
+QProgressBar#memoryProgress[value="45"]::chunk,
+QProgressBar#memoryProgress[value="46"]::chunk,
+QProgressBar#memoryProgress[value="47"]::chunk,
+QProgressBar#memoryProgress[value="48"]::chunk,
+QProgressBar#memoryProgress[value="49"]::chunk,
+QProgressBar#memoryProgress[value="50"]::chunk,
+QProgressBar#memoryProgress[value="51"]::chunk,
+QProgressBar#memoryProgress[value="52"]::chunk,
+QProgressBar#memoryProgress[value="53"]::chunk,
+QProgressBar#memoryProgress[value="54"]::chunk,
+QProgressBar#memoryProgress[value="55"]::chunk,
+QProgressBar#memoryProgress[value="56"]::chunk,
+QProgressBar#memoryProgress[value="57"]::chunk,
+QProgressBar#memoryProgress[value="58"]::chunk,
+QProgressBar#memoryProgress[value="59"]::chunk,
+QProgressBar#memoryProgress[value="60"]::chunk {
+    box-shadow: 0px 0px 4px rgba(255, 255, 0, 150); /* Kuning untuk penggunaan sedang */
+}
+
+/* Level tinggi (61-100%) - Merah */
+QProgressBar#memoryProgress[value="61"]::chunk,
+QProgressBar#memoryProgress[value="62"]::chunk,
+QProgressBar#memoryProgress[value="63"]::chunk,
+QProgressBar#memoryProgress[value="64"]::chunk,
+QProgressBar#memoryProgress[value="65"]::chunk,
+QProgressBar#memoryProgress[value="66"]::chunk,
+QProgressBar#memoryProgress[value="67"]::chunk,
+QProgressBar#memoryProgress[value="68"]::chunk,
+QProgressBar#memoryProgress[value="69"]::chunk,
+QProgressBar#memoryProgress[value="70"]::chunk,
+QProgressBar#memoryProgress[value="71"]::chunk,
+QProgressBar#memoryProgress[value="72"]::chunk,
+QProgressBar#memoryProgress[value="73"]::chunk,
+QProgressBar#memoryProgress[value="74"]::chunk,
+QProgressBar#memoryProgress[value="75"]::chunk,
+QProgressBar#memoryProgress[value="76"]::chunk,
+QProgressBar#memoryProgress[value="77"]::chunk,
+QProgressBar#memoryProgress[value="78"]::chunk,
+QProgressBar#memoryProgress[value="79"]::chunk,
+QProgressBar#memoryProgress[value="80"]::chunk,
+QProgressBar#memoryProgress[value="81"]::chunk,
+QProgressBar#memoryProgress[value="82"]::chunk,
+QProgressBar#memoryProgress[value="83"]::chunk,
+QProgressBar#memoryProgress[value="84"]::chunk,
+QProgressBar#memoryProgress[value="85"]::chunk,
+QProgressBar#memoryProgress[value="86"]::chunk,
+QProgressBar#memoryProgress[value="87"]::chunk,
+QProgressBar#memoryProgress[value="88"]::chunk,
+QProgressBar#memoryProgress[value="89"]::chunk,
+QProgressBar#memoryProgress[value="90"]::chunk,
+QProgressBar#memoryProgress[value="91"]::chunk,
+QProgressBar#memoryProgress[value="92"]::chunk,
+QProgressBar#memoryProgress[value="93"]::chunk,
+QProgressBar#memoryProgress[value="94"]::chunk,
+QProgressBar#memoryProgress[value="95"]::chunk,
+QProgressBar#memoryProgress[value="96"]::chunk,
+QProgressBar#memoryProgress[value="97"]::chunk,
+QProgressBar#memoryProgress[value="98"]::chunk,
+QProgressBar#memoryProgress[value="99"]::chunk,
+QProgressBar#memoryProgress[value="100"]::chunk {
+    box-shadow: 0px 0px 4px rgba(255, 0, 0, 150); /* Merah untuk penggunaan tinggi */
+}
+
+/* Battery Progress bar - Warna dinamis berdasarkan level */
+QProgressBar#batteryProgress {
+    background-color: rgba(40, 40, 40, 120);
+}
+
+QProgressBar#batteryProgress::chunk {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 rgba(255, 0, 0, 220), 
+        stop: 0.5 rgba(255, 255, 0, 220), 
+        stop: 1 rgba(0, 255, 0, 220)
+    );
+}
+
+/* Battery Level Styles - Warna berdasarkan level baterai */
+/* Level rendah (0-25%) - Merah */
+QProgressBar#batteryProgress[value="0"]::chunk,
+QProgressBar#batteryProgress[value="1"]::chunk,
+QProgressBar#batteryProgress[value="2"]::chunk,
+QProgressBar#batteryProgress[value="3"]::chunk,
+QProgressBar#batteryProgress[value="4"]::chunk,
+QProgressBar#batteryProgress[value="5"]::chunk,
+QProgressBar#batteryProgress[value="6"]::chunk,
+QProgressBar#batteryProgress[value="7"]::chunk,
+QProgressBar#batteryProgress[value="8"]::chunk,
+QProgressBar#batteryProgress[value="9"]::chunk,
+QProgressBar#batteryProgress[value="10"]::chunk,
+QProgressBar#batteryProgress[value="11"]::chunk,
+QProgressBar#batteryProgress[value="12"]::chunk,
+QProgressBar#batteryProgress[value="13"]::chunk,
+QProgressBar#batteryProgress[value="14"]::chunk,
+QProgressBar#batteryProgress[value="15"]::chunk,
+QProgressBar#batteryProgress[value="16"]::chunk,
+QProgressBar#batteryProgress[value="17"]::chunk,
+QProgressBar#batteryProgress[value="18"]::chunk,
+QProgressBar#batteryProgress[value="19"]::chunk,
+QProgressBar#batteryProgress[value="20"]::chunk,
+QProgressBar#batteryProgress[value="21"]::chunk,
+QProgressBar#batteryProgress[value="22"]::chunk,
+QProgressBar#batteryProgress[value="23"]::chunk,
+QProgressBar#batteryProgress[value="24"]::chunk,
+QProgressBar#batteryProgress[value="25"]::chunk {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 rgba(255, 0, 0, 220), 
+        stop: 0.5 rgba(200, 0, 0, 220), 
+        stop: 1 rgba(150, 0, 0, 220)
+    );
+    box-shadow: 0px 0px 4px rgba(255, 0, 0, 150);
+}
+
+/* Level menengah (26-75%) - Kuning/Orange */
+QProgressBar#batteryProgress[value="26"]::chunk,
+QProgressBar#batteryProgress[value="27"]::chunk,
+QProgressBar#batteryProgress[value="28"]::chunk,
+QProgressBar#batteryProgress[value="29"]::chunk,
+QProgressBar#batteryProgress[value="30"]::chunk,
+QProgressBar#batteryProgress[value="31"]::chunk,
+QProgressBar#batteryProgress[value="32"]::chunk,
+QProgressBar#batteryProgress[value="33"]::chunk,
+QProgressBar#batteryProgress[value="34"]::chunk,
+QProgressBar#batteryProgress[value="35"]::chunk,
+QProgressBar#batteryProgress[value="36"]::chunk,
+QProgressBar#batteryProgress[value="37"]::chunk,
+QProgressBar#batteryProgress[value="38"]::chunk,
+QProgressBar#batteryProgress[value="39"]::chunk,
+QProgressBar#batteryProgress[value="40"]::chunk,
+QProgressBar#batteryProgress[value="41"]::chunk,
+QProgressBar#batteryProgress[value="42"]::chunk,
+QProgressBar#batteryProgress[value="43"]::chunk,
+QProgressBar#batteryProgress[value="44"]::chunk,
+QProgressBar#batteryProgress[value="45"]::chunk,
+QProgressBar#batteryProgress[value="46"]::chunk,
+QProgressBar#batteryProgress[value="47"]::chunk,
+QProgressBar#batteryProgress[value="48"]::chunk,
+QProgressBar#batteryProgress[value="49"]::chunk,
+QProgressBar#batteryProgress[value="50"]::chunk,
+QProgressBar#batteryProgress[value="51"]::chunk,
+QProgressBar#batteryProgress[value="52"]::chunk,
+QProgressBar#batteryProgress[value="53"]::chunk,
+QProgressBar#batteryProgress[value="54"]::chunk,
+QProgressBar#batteryProgress[value="55"]::chunk,
+QProgressBar#batteryProgress[value="56"]::chunk,
+QProgressBar#batteryProgress[value="57"]::chunk,
+QProgressBar#batteryProgress[value="58"]::chunk,
+QProgressBar#batteryProgress[value="59"]::chunk,
+QProgressBar#batteryProgress[value="60"]::chunk,
+QProgressBar#batteryProgress[value="61"]::chunk,
+QProgressBar#batteryProgress[value="62"]::chunk,
+QProgressBar#batteryProgress[value="63"]::chunk,
+QProgressBar#batteryProgress[value="64"]::chunk,
+QProgressBar#batteryProgress[value="65"]::chunk,
+QProgressBar#batteryProgress[value="66"]::chunk,
+QProgressBar#batteryProgress[value="67"]::chunk,
+QProgressBar#batteryProgress[value="68"]::chunk,
+QProgressBar#batteryProgress[value="69"]::chunk,
+QProgressBar#batteryProgress[value="70"]::chunk,
+QProgressBar#batteryProgress[value="71"]::chunk,
+QProgressBar#batteryProgress[value="72"]::chunk,
+QProgressBar#batteryProgress[value="73"]::chunk,
+QProgressBar#batteryProgress[value="74"]::chunk,
+QProgressBar#batteryProgress[value="75"]::chunk {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 rgba(255, 255, 0, 220), 
+        stop: 0.5 rgba(255, 200, 0, 220), 
+        stop: 1 rgba(255, 150, 0, 220)
+    );
+    box-shadow: 0px 0px 4px rgba(255, 200, 0, 150);
+}
+
+/* Level tinggi (76-100%) - Hijau */
+QProgressBar#batteryProgress[value="76"]::chunk,
+QProgressBar#batteryProgress[value="77"]::chunk,
+QProgressBar#batteryProgress[value="78"]::chunk,
+QProgressBar#batteryProgress[value="79"]::chunk,
+QProgressBar#batteryProgress[value="80"]::chunk,
+QProgressBar#batteryProgress[value="81"]::chunk,
+QProgressBar#batteryProgress[value="82"]::chunk,
+QProgressBar#batteryProgress[value="83"]::chunk,
+QProgressBar#batteryProgress[value="84"]::chunk,
+QProgressBar#batteryProgress[value="85"]::chunk,
+QProgressBar#batteryProgress[value="86"]::chunk,
+QProgressBar#batteryProgress[value="87"]::chunk,
+QProgressBar#batteryProgress[value="88"]::chunk,
+QProgressBar#batteryProgress[value="89"]::chunk,
+QProgressBar#batteryProgress[value="90"]::chunk,
+QProgressBar#batteryProgress[value="91"]::chunk,
+QProgressBar#batteryProgress[value="92"]::chunk,
+QProgressBar#batteryProgress[value="93"]::chunk,
+QProgressBar#batteryProgress[value="94"]::chunk,
+QProgressBar#batteryProgress[value="95"]::chunk,
+QProgressBar#batteryProgress[value="96"]::chunk,
+QProgressBar#batteryProgress[value="97"]::chunk,
+QProgressBar#batteryProgress[value="98"]::chunk,
+QProgressBar#batteryProgress[value="99"]::chunk,
+QProgressBar#batteryProgress[value="100"]::chunk {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0,
+        stop: 0 rgba(0, 255, 0, 220), 
+        stop: 0.5 rgba(150, 255, 0, 220), 
+        stop: 1 rgba(0, 200, 0, 220)
+    );
+    box-shadow: 0px 0px 4px rgba(0, 255, 0, 150);
+}
+
+/* System Tray Icon */
+QSystemTrayIcon {
+    /* Customize if needed */
+}
+
+/* Context menu */
+QMenu {
+    background-color: rgba(60, 60, 60, 230);
+    border: 1px solid rgba(255, 255, 255, 120);
+    border-radius: 8px;
+    color: #fff;
+    padding: 5px;
+}
+
+QMenu::item {
+    padding: 6px 25px 6px 15px;
+    background-color: transparent;
+    border-radius: 4px;
+    margin: 3px;
+}
+
+QMenu::item:selected {
+    background-color: rgba(90, 90, 90, 180);
+    color: #ffd700;
+}
+
+QMenu::item:disabled {
+    color: #666;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: rgba(255, 255, 255, 60);
+    margin: 5px 10px;
+}
+
+/* Additional UI Elements */
+QPushButton {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 rgba(80, 80, 80, 180),
+        stop: 1 rgba(60, 60, 60, 180)
+    );
+    border: 1px solid rgba(255, 255, 255, 100);
+    border-radius: 8px;
+    color: white;
+    padding: 6px 12px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 rgba(90, 90, 90, 200),
+        stop: 1 rgba(70, 70, 70, 200)
+    );
+    border: 1px solid rgba(255, 215, 0, 150);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 rgba(70, 70, 70, 200),
+        stop: 1 rgba(50, 50, 50, 200)
+    );
+}
+
+QCheckBox {
+    color: #fff;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(255, 255, 255, 100);
+    border-radius: 4px;
+    background-color: rgba(40, 40, 40, 150);
+}
+
+QCheckBox::indicator:checked {
+    background-color: rgba(255, 165, 0, 200);
+    image: url(:/icons/checkmark.svg);
+    border: 1px solid rgba(255, 215, 0, 150);
+}
+
+QLineEdit {
+    background-color: rgba(50, 50, 50, 150);
+    border: 1px solid rgba(255, 255, 255, 80);
+    border-radius: 6px;
+    padding: 6px;
+    color: white;
+    selection-background-color: rgba(255, 165, 0, 150);
+}
+
+QLineEdit:focus {
+    border: 1px solid rgba(255, 215, 0, 150);
+}
+
+/* Scrollbars */
+QScrollBar:vertical {
+    border: none;
+    background: rgba(50, 50, 50, 150);
+    width: 10px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba(100, 100, 100, 150);
+    border-radius: 5px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: rgba(120, 120, 120, 200);
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+/* Sliders */
+QSlider::groove:horizontal {
+    border: 1px solid rgba(255, 255, 255, 80);
+    height: 8px;
+    background: rgba(50, 50, 50, 150);
+    border-radius: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: rgba(255, 165, 0, 200);
+    border: 1px solid rgba(255, 215, 0, 150);
+    width: 16px;
+    margin: -4px 0;
+    border-radius: 8px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: rgba(255, 200, 0, 220);
+}

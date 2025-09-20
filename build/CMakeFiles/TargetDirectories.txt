@@ -1,0 +1,5 @@
+D:/cpp/monitoring/build/CMakeFiles/system-monitor-widget.dir
+D:/cpp/monitoring/build/CMakeFiles/prepare_install.dir
+D:/cpp/monitoring/build/CMakeFiles/INSTALL.dir
+D:/cpp/monitoring/build/CMakeFiles/ALL_BUILD.dir
+D:/cpp/monitoring/build/CMakeFiles/ZERO_CHECK.dir

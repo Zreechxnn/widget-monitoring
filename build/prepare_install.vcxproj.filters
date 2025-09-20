@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\cpp\monitoring\build\CMakeFiles\5e5788247b4ab8343a24836f8da3e32e\prepare_install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\cpp\monitoring\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="D:\cpp\monitoring\build\CMakeFiles\prepare_install" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{D6578EE5-02A8-3EC8-893B-376E2A970406}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
